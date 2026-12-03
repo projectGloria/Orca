@@ -330,6 +330,30 @@ private val destinations = listOf(
 
 private val queueFilters = listOf("All", "Downloading", "Stopped", "Finished")
 
+@Composable
+private fun QueueSummary(downloads: List<DownloadItem>) {
+    val metrics = listOf(
+        downloads.count { it.active } to "In progress",
+        downloads.count { it.completed } to "Saved",
+        downloads.count { it.stopped } to "Stopped",
+    )
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = OrcaLayout.pageInset, vertical = 12.dp),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+    ) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
+            metrics.forEach { (count, label) ->
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.Start) {
+                    Text(count.toString(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+                    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
 @Composable private fun QueueScreen(
     modifier: Modifier,
     downloads: List<DownloadItem>,
@@ -362,6 +386,7 @@ private val queueFilters = listOf("All", "Downloading", "Stopped", "Finished")
             ) { FilledButtonWithIcon("Add a link", Icons.Outlined.Link, newDownload) }
             return@Column
         }
+        QueueSummary(downloads)
         SelectionGroupRow(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = OrcaLayout.pageInset, vertical = 4.dp)) {
             queueFilters.forEachIndexed { index, label ->
                 SelectionGroupItem(filter == index, { filter = index }) { Text(label) }

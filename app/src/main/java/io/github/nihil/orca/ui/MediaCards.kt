@@ -131,26 +131,31 @@ internal fun MediaCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     Card(
-        onClick = onClick, modifier = modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium,
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = if (LocalDarkTheme.current) scheme.surfaceContainer else scheme.surfaceContainerLowest,
         ),
+        border = androidx.compose.foundation.BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.45f)),
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             Thumbnail(item, Modifier.fillMaxSize())
-            StateIndicator(item, Modifier.align(Alignment.TopStart).padding(horizontal = 12.dp, vertical = 8.dp))
+            StateIndicator(item, Modifier.align(Alignment.TopStart).padding(horizontal = 12.dp, vertical = 10.dp))
             CardActionButton(item, onAction, Modifier.align(Alignment.Center))
-            InfoLabel(item, Modifier.align(Alignment.BottomEnd).padding(4.dp))
+            InfoLabel(item, Modifier.align(Alignment.BottomEnd).padding(8.dp))
         }
-        Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f).padding(start = 12.dp, top = 12.dp, bottom = 12.dp)) {
-                Text(item.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(start = 16.dp, top = 14.dp, bottom = 14.dp)) {
+                Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
-                    item.host(), Modifier.padding(top = 3.dp), style = MaterialTheme.typography.bodySmall,
+                    item.host(), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            IconButton(onClick = onMore) { Icon(Icons.Default.MoreVert, "More actions for ${item.title}", Modifier.size(20.dp)) }
+            IconButton(onClick = onMore) {
+                Icon(Icons.Default.MoreVert, "More actions for ${item.title}", Modifier.size(20.dp))
+            }
         }
     }
 }

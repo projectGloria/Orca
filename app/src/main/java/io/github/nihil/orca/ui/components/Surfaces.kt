@@ -48,14 +48,23 @@ internal fun DialogSystemBars(dark: Boolean = LocalDarkTheme.current) {
 @Composable
 internal fun OrcaHeader(title: String, openDrawer: () -> Unit, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
     Row(
-        modifier.fillMaxWidth().height(OrcaLayout.headerHeight).padding(horizontal = 8.dp),
+        modifier.fillMaxWidth().height(OrcaLayout.headerHeight + 8.dp).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = openDrawer) { Icon(Icons.Default.Menu, "Open navigation") }
-        Spacer(Modifier.width(4.dp))
+        Surface(
+            onClick = openDrawer,
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ) {
+            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Menu, "Open navigation")
+            }
+        }
+        Spacer(Modifier.width(16.dp))
         Text(
             title, Modifier.weight(1f).semantics { heading() },
-            style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, fontWeight = FontWeight.Medium),
+            style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
         )
         actions()
     }
